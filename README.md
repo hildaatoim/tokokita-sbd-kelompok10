@@ -19,3 +19,5 @@ Kebutuhan: Windows, Laragon (MySQL 8), Node.js, Java 17 (untuk JMeter).
 - Demo SQL Injection (hanya localhost): `node sqli_demo.js` di folder `backend`.
 
 Jangan commit `.env`, `node_modules`, atau file dump.
+
+Catatan: folder tools tidak ikut di repo. Unduh Apache JMeter 5.6.3 lalu ekstrak ke tools/apache-jmeter-5.6.3 sebelum menjalankan run_stress.bat.
