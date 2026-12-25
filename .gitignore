@@ -1,0 +1,11 @@
+.env
+node_modules/
+tools/
+output/
+db/generator/output/
+jmeter/results/
+jmeter/*.jtl
+jmeter/*.log
+*.zip
+full*.sql
+replay.sql

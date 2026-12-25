@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Kita</title>
+<style>
+:root{--teal:#14c8d0;--teal-d:#087a82;--teal-l:#d9f9fb;--pink:#ff4fa8;--pink-l:#ffe3f2;--ink:#103a3e;--mut:#5a8187;--bg:#f2feff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#fff;border-bottom:3px solid var(--pink)}
+.logo{font-weight:800;font-size:1.4rem;color:var(--teal);cursor:pointer}.logo span{color:var(--pink)}
+.chip{background:var(--teal-l);color:var(--teal-d);border-radius:99px;padding:4px 12px;font-size:.8rem;margin-right:10px;font-weight:600}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#05383c}
+button:hover{filter:brightness(1.08)}button.pink{background:var(--pink)}button.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+button.sm{padding:6px 12px;font-size:.85rem}button.del{background:#fff;color:var(--pink);border:2px solid var(--pink)}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:0 auto;padding:24px 5vw 60px}
+.hero{margin:-24px -5vw 30px;padding:70px 5vw;background:linear-gradient(135deg,#0bb8c2 0%,#34dde0 50%,var(--pink) 135%);color:#fff;text-align:center;text-shadow:0 2px 8px rgba(5,70,80,.35)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 0 10px}.hero p{font-size:1.1rem;max-width:560px;margin:0 auto 26px;opacity:.95}
+.hero .pink{box-shadow:0 6px 0 #e0198a;text-shadow:none}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(20,200,208,.16);border:1px solid #c5eef1}
+.card h3{margin:.2rem 0;color:var(--teal-d)}.big{font-size:2rem}
+.login{max-width:400px;margin:30px auto}.login h2{color:var(--teal-d);margin-top:0}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:2px solid #bfeaee;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:0;border-color:var(--pink)}.err{color:#e0198a;background:var(--pink-l);padding:8px 12px;border-radius:10px;margin-top:12px;display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button{background:#fff;color:var(--teal-d);border:2px solid #bfeaee}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.prod{display:flex;flex-direction:column;gap:6px}.prod .ph{height:90px;border-radius:12px;background:linear-gradient(135deg,var(--teal-l),var(--pink-l));display:grid;place-items:center;font-size:2.2rem}
+.tag{font-size:.75rem;background:var(--teal-l);color:var(--teal-d);border-radius:99px;padding:2px 10px;align-self:flex-start}.price{font-weight:800;color:var(--pink);font-size:1.1rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th{background:var(--teal);color:#05383c;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid #d8f3f5;font-size:.92rem}.tw{overflow-x:auto;border-radius:14px;box-shadow:0 4px 18px rgba(20,200,208,.14)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}.row>div{flex:1;min-width:130px}.pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.85rem}.bar i{display:block;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--pink))}
+.cols{display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:10px}.cols div{flex:1;background:linear-gradient(var(--pink),var(--teal));border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.cols small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.6rem;color:var(--mut)}
+.st{padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--teal-l);color:var(--teal-d)}.st.Batal{background:var(--pink-l);color:#e0198a}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--teal-d);color:#fff;padding:12px 22px;border-radius:14px;display:none;z-index:9;font-weight:600}#toast.bad{background:#e0198a}
+.mut{color:var(--mut)}footer{text-align:center;color:var(--mut);padding:20px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="logo" onclick="go()">Toko<span>Kita</span> 🛍️</div><div id="navr"></div></header>
+<main id="app"></main>
+<div id="toast"></div>
+<footer>Toko Kita &middot; Tugas Besar Sistem Basis Data</footer>
+<script>
+const API='http://localhost:3000';   // ubah jika alamat backend berbeda
+let S={token:sessionStorage.getItem('t')||'',role:sessionStorage.getItem('r')||'',cart:[],tab:'',pg:1,q:'',f:{},edit:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const staff=()=>S.role==='admin'||S.role==='operator';
+function toast(m,ok=true){const t=$('#toast');t.textContent=m;t.className=ok?'':'bad';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+async function api(path,method='GET',body){
+  let r;try{r=await fetch(API+path,{method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:body?JSON.stringify(body):undefined})}
+  catch{throw new Error('Tidak bisa terhubung ke server ('+API+'). Pastikan backend sudah jalan.')}
+  let d={};try{d=await r.json()}catch{}
+  if(r.status===401&&S.token&&path!=='/login'){logout(true);throw new Error('Sesi habis, silakan masuk lagi')}
+  if(!r.ok)throw new Error(d.error||'Gagal ('+r.status+')');return d}
+function logout(silent){S={...S,token:'',role:'',cart:[],tab:''};sessionStorage.clear();go();if(!silent)toast('Sampai jumpa!')}
+function navr(){$('#navr').innerHTML=S.token?`<span class="chip">${esc(S.role)}</span><button class="ghost sm" onclick="logout()">Keluar</button>`:`<button class="sm" onclick="loginView()">Masuk</button>`}
+function go(){navr();if(!S.token)return landing();S.tab=S.tab||(staff()?'dash':'katalog');staff()?staffApp():custApp()}
+
+function landing(){$('#app').innerHTML=`
+<section class="hero"><h1>Belanja seru,<br>harga ceria! 🎀</h1><p>Toko Kita menghadirkan ribuan produk pilihan dengan checkout cepat dan aman. Masuk untuk mulai belanja atau mengelola toko.</p>
+<button class="pink" onclick="loginView()">Masuk ke Toko</button></section>
+<div class="grid3"><div class="card"><div class="big">⚡</div><h3>Cepat</h3><p class="mut">Pencarian dan pesanan diproses langsung dari database berisi jutaan data.</p></div>
+<div class="card"><div class="big">🔒</div><h3>Aman</h3><p class="mut">Login berbasis token, kata sandi di-hash, dan akses dibatasi sesuai peran.</p></div>
+<div class="card"><div class="big">📊</div><h3>Transparan</h3><p class="mut">Laporan produk terlaris dan penjualan bulanan untuk pengelola toko.</p></div></div>`}
+
+function loginView(){$('#app').innerHTML=`<div class="card login"><h2>Masuk 👋</h2>
+<label>Username</label><input id="u" autocomplete="username"><label>Kata sandi</label><input id="p" type="password" autocomplete="current-password">
+<div class="err" id="le"></div><div class="row" style="margin-top:18px"><button id="lb" onclick="doLogin()">Masuk</button><button class="ghost" onclick="go()">Kembali</button></div></div>`;
+  $('#p').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});$('#u').focus()}
+async function doLogin(){const b=$('#lb');b.disabled=true;
+  try{const d=await api('/login','POST',{username:$('#u').value.trim(),password:$('#p').value});
+    S.token=d.token;S.role=d.role;S.tab='';sessionStorage.setItem('t',d.token);sessionStorage.setItem('r',d.role);toast('Selamat datang!');go()}
+  catch(e){const x=$('#le');x.textContent=e.message;x.style.display='block';b.disabled=false}}
+
+function tabs(list){return `<div class="tabs">${list.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';S.pg=1;S.q='';S.f={};S.edit=null;go()">${l}</button>`).join('')}</div>`}
+const pager=fn=>`<div class="pg"><button class="ghost sm" ${S.pg<2?'disabled':''} onclick="S.pg--;${fn}()">&larr; Sebelumnya</button><b>Halaman ${S.pg}</b><button class="ghost sm" onclick="S.pg++;${fn}()">Berikutnya &rarr;</button></div>`;
+const fail=e=>toast(e.message,false);
+
+/* ---------- PELANGGAN ---------- */
+function custApp(){const n=S.cart.reduce((a,i)=>a+i.jumlah,0);
+  $('#app').innerHTML=tabs([['katalog','🛍️ Katalog'],['cart',`🛒 Keranjang (${n})`],['pesanan','📦 Pesanan Saya']])+'<div id="box"></div>';
+  ({katalog:katalog,cart:cart,pesanan:myOrders})[S.tab]()}
+async function katalog(){$('#box').innerHTML=`<div class="row"><div><input id="q" placeholder="Cari produk..." value="${esc(S.q)}"></div><button onclick="S.q=$('#q').value;S.pg=1;katalog()">Cari</button></div><div id="list" class="grid3"></div>${pager('katalog')}`;
+  try{const d=await api(`/products?q=${encodeURIComponent(S.q)}&page=${S.pg}&limit=12`);
+    $('#list').innerHTML=d.data.map(p=>`<div class="card prod"><div class="ph">🎁</div><span class="tag">${esc(p.kategori)}</span><b>${esc(p.nama_produk)}</b><div class="price">${rp(p.harga)}</div><small class="mut">Stok: ${p.stok}</small><button class="pink sm" ${p.stok<1?'disabled':''} onclick='addCart(${JSON.stringify({product_id:p.product_id,nama:p.nama_produk,harga:p.harga,stok:p.stok})})'>+ Keranjang</button></div>`).join('')||'<p class="mut">Produk tidak ditemukan.</p>'}catch(e){fail(e)}}
+function addCart(p){const c=S.cart.find(i=>i.product_id===p.product_id);if(c){if(c.jumlah<Math.min(100,p.stok))c.jumlah++}else S.cart.push({...p,jumlah:1});toast('Ditambahkan ke keranjang');custApp()}
+function cart(){const tot=S.cart.reduce((a,i)=>a+i.harga*i.jumlah,0);
+  $('#box').innerHTML=S.cart.length?`<div class="tw"><table><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr>${S.cart.map((i,x)=>`<tr><td>${esc(i.nama)}</td><td>${rp(i.harga)}</td><td><button class="ghost sm" onclick="qty(${x},-1)">-</button> ${i.jumlah} <button class="ghost sm" onclick="qty(${x},1)">+</button></td><td>${rp(i.harga*i.jumlah)}</td><td><button class="del sm" onclick="S.cart.splice(${x},1);custApp()">Hapus</button></td></tr>`).join('')}</table></div><div class="row" style="margin-top:16px;justify-content:space-between"><h2 style="margin:0">Total: <span style="color:var(--pink)">${rp(tot)}</span></h2><button class="pink" id="cb" onclick="checkout()">Checkout</button></div>`:'<div class="card">Keranjangmu masih kosong 🛒</div>'}
+function qty(x,d){const i=S.cart[x];i.jumlah=Math.max(1,Math.min(100,i.stok,i.jumlah+d));custApp()}
+async function checkout(){$('#cb').disabled=true;try{const d=await api('/checkout','POST',{items:S.cart.map(i=>({product_id:i.product_id,jumlah:i.jumlah}))});
+  S.cart=[];S.tab='pesanan';toast(`Pesanan #${d.order_id} berhasil! Total ${rp(d.total)}`);custApp()}catch(e){fail(e);$('#cb').disabled=false}}
+async function myOrders(){$('#box').innerHTML='<div id="t"></div>'+pager('myOrders');try{const d=await api(`/orders?page=${S.pg}&limit=10`);ordTable(d.data,false)}catch(e){fail(e)}}
+function ordTable(rows,withCust){$('#t').innerHTML=`<div class="tw"><table><tr><th>No</th><th>Tanggal</th>${withCust?'<th>Pelanggan</th><th>Kota</th>':''}<th>Status</th><th>Total</th></tr>${rows.map(o=>`<tr><td>#${o.order_id}</td><td>${esc(o.tanggal_order)}</td>${withCust?`<td>${esc(o.nama)}</td><td>${esc(o.kota)}</td>`:''}<td><span class="st ${esc(o.status)}">${esc(o.status)}</span></td><td>${rp(o.total_harga)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Belum ada data.</td></tr>'}</table></div>`}
+
+/* ---------- ADMIN / OPERATOR ---------- */
+function staffApp(){$('#app').innerHTML=tabs([['dash','📊 Dashboard'],['produk','🏷️ Produk'],['order','📦 Order'],['item','🧾 Item order'],['cust','👤 Pelanggan']])+'<div id="box"></div>';({dash:dash,produk:produk,order:orders,item:items,cust:custs})[S.tab]()}
+async function dash(){$('#box').innerHTML='<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><h3>🏆 Top 10 Produk Terlaris</h3><div id="d1" class="mut">Memuat (agregasi 1 juta baris, mohon tunggu)...</div></div><div class="card"><h3>📈 Penjualan Bulanan</h3><div id="d2" class="mut">Memuat...</div></div></div>';
+  api('/laporan/top-produk').then(r=>{const m=Math.max(...r.map(x=>+x.terjual),1);$('#d1').innerHTML=r.map(x=>`<div class="bar"><span style="width:38%">${esc(x.nama_produk)}</span><i style="width:${(x.terjual/m)*45}%"></i><b>${x.terjual}</b></div>`).join('')}).catch(e=>{$('#d1').textContent=e.message});
+  api('/laporan/penjualan-bulanan').then(r=>{const m=Math.max(...r.map(x=>+x.omzet),1);$('#d2').innerHTML=`<div class="cols" style="margin-bottom:22px">${r.slice(-12).map(x=>`<div title="${esc(x.bulan)}: ${rp(x.omzet)} (${x.jml_order} order)" style="height:${Math.max(3,(x.omzet/m)*100)}%"><small>${esc(x.bulan.slice(2))}</small></div>`).join('')}</div><small class="mut">Arahkan kursor ke batang untuk melihat omzet. Menampilkan 12 bulan terakhir.</small>`}).catch(e=>{$('#d2').textContent=e.message})}
+async function produk(){const e=S.edit||{};
+  $('#box').innerHTML=`<div class="card" style="margin-bottom:16px"><h3>${e.product_id?'Edit':'Tambah'} Produk</h3><div class="row"><div><label>Nama</label><input id="pn" value="${esc(e.nama_produk)}"></div><div><label>Kategori</label><input id="pk" value="${esc(e.kategori)}"></div><div><label>Harga</label><input id="ph" type="number" value="${esc(e.harga)}"></div><div><label>Stok</label><input id="ps" type="number" value="${esc(e.stok)}"></div><button class="pink" onclick="saveProd()">Simpan</button>${e.product_id?'<button class="ghost" onclick="S.edit=null;produk()">Batal</button>':''}</div></div>
+  <div class="row"><div><input id="q" placeholder="Cari nama produk..." value="${esc(S.q)}"></div><button onclick="S.q=$('#q').value;S.pg=1;produk()">Cari</button></div><div id="t"></div>${pager('produk')}`;
+  try{const d=await api(`/products?q=${encodeURIComponent(S.q)}&page=${S.pg}&limit=10`);window._p=d.data;
+    $('#t').innerHTML=`<div class="tw"><table><tr><th>ID</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr>${d.data.map((p,i)=>`<tr><td>${p.product_id}</td><td>${esc(p.nama_produk)}</td><td>${esc(p.kategori)}</td><td>${rp(p.harga)}</td><td>${p.stok}</td><td><button class="ghost sm" onclick="S.edit=window._p[${i}];produk()">Edit</button> ${S.role==='admin'?`<button class="del sm" onclick="delProd(${p.product_id})">Hapus</button>`:''}</td></tr>`).join('')}</table></div>`}catch(x){fail(x)}}
+async function saveProd(){const b={nama_produk:$('#pn').value.trim(),kategori:$('#pk').value.trim(),harga:Number($('#ph').value),stok:Number($('#ps').value)};
+  try{S.edit&&S.edit.product_id?await api('/products/'+S.edit.product_id,'PUT',b):await api('/products','POST',b);toast('Produk disimpan');S.edit=null;produk()}catch(e){fail(e)}}
+async function delProd(id){if(!confirm('Hapus produk #'+id+'?'))return;try{await api('/products/'+id,'DELETE');toast('Produk dihapus');produk()}catch(e){fail(e)}}
+async function orders(){const f=S.f;
+  $('#box').innerHTML=`<div class="row"><div><label>Status</label><select id="fs"><option value="">Semua</option>${['Diproses','Dikirim','Selesai','Batal'].map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div><label>Kota</label><input id="fk" value="${esc(f.kota)}"></div><div><label>Dari</label><input id="fd" type="date" value="${esc(f.dari)}"></div><div><label>Sampai</label><input id="fe" type="date" value="${esc(f.sampai)}"></div><button onclick="S.f={status:$('#fs').value,kota:$('#fk').value.trim(),dari:$('#fd').value,sampai:$('#fe').value};S.pg=1;orders()">Filter</button></div><div id="t"></div>${pager('orders')}`;
+  const qs=new URLSearchParams({page:S.pg,limit:15});for(const k in f)if(f[k])qs.set(k,f[k]);
+  try{const d=await api('/orders?'+qs);ordTable(d.data,true)}catch(e){fail(e)}}
+async function items(){
+  $('#box').innerHTML=`<div class="row"><div><label>ID produk</label><input id="ip" type="number" value="${esc(S.ip)}"></div><div><label>ID order</label><input id="io" type="number" value="${esc(S.io)}"></div><button onclick="S.ip=$('#ip').value;S.io=$('#io').value;S.pg=1;items()">Cari</button></div><div id="t">Memuat...</div>${pager('items')}`;
+  const qs=new URLSearchParams({page:S.pg,limit:15});if(S.ip)qs.set('product_id',S.ip);if(S.io)qs.set('order_id',S.io);
+  try{const d=await api('/items?'+qs);$('#t').innerHTML=`<div class="tw"><table><tr><th>Item</th><th>Order</th><th>Produk</th><th>Jumlah</th><th>Harga satuan</th></tr>${d.data.map(i=>`<tr><td>${i.item_id}</td><td>#${i.order_id}</td><td>${esc(i.nama_produk)}</td><td>${i.jumlah}</td><td>${rp(i.harga_satuan)}</td></tr>`).join('')}</table></div>`}catch(e){fail(e)}}
+async function custs(){const c=S.ec||{};
+  $('#box').innerHTML=`<div class="card" style="margin-bottom:16px"><h3>${c.customer_id?'Edit':'Tambah'} pelanggan</h3><div class="row"><div><label>Nama</label><input id="cn" value="${esc(c.nama)}"></div><div><label>Email</label><input id="ce" value="${esc(c.email)}" ${c.customer_id?'disabled':''}></div><div><label>Kota</label><input id="ck" value="${esc(c.kota)}"></div><div><label>No. HP</label><input id="ch" value="${esc(c.no_hp)}"></div><button onclick="saveCust()">Simpan</button><button class="ghost" onclick="S.ec=null;custs()">Batal</button></div></div><div id="t">Memuat...</div>${pager('custs')}`;
+  try{const d=await api(`/customers?page=${S.pg}&limit=10`);window._c=d.data;
+    $('#t').innerHTML=`<div class="tw"><table><tr><th>ID</th><th>Nama</th><th>Email</th><th>Kota</th><th>No. HP</th><th></th></tr>${d.data.map((x,i)=>`<tr><td>${x.customer_id}</td><td>${esc(x.nama)}</td><td>${esc(x.email)}</td><td>${esc(x.kota)}</td><td>${esc(x.no_hp)}</td><td><button class="ghost sm" onclick="S.ec=window._c[${i}];custs()">Edit</button>${S.role==='admin'?` <button class="ghost sm" onclick="delCust(${x.customer_id})">Hapus</button>`:''}</td></tr>`).join('')}</table></div>`}catch(e){fail(e)}}
+async function saveCust(){const b={nama:$('#cn').value.trim(),email:$('#ce').value.trim(),kota:$('#ck').value.trim(),no_hp:$('#ch').value.trim()};
+  try{S.ec&&S.ec.customer_id?await api('/customers/'+S.ec.customer_id,'PUT',b):await api('/customers','POST',b);toast('Pelanggan disimpan');S.ec=null;custs()}catch(e){fail(e)}}
+async function delCust(id){if(!confirm('Hapus pelanggan #'+id+'?'))return;try{await api('/customers/'+id,'DELETE');toast('Pelanggan dihapus');custs()}catch(e){fail(e)}}
+go();
+</script>
+</body>
+</html>

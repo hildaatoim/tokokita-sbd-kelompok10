@@ -1,0 +1,5 @@
+1. jalanin laragon dulu
+2. jalanin backend duluu
+3. baru fronted nya
+4. kl di powershell isinya: buka di folder backend di alamat isi powershell, trus baru isi node server.js
+5.kl di vscode di bagian backend, compilenya cd backend dulu baru node server.js
